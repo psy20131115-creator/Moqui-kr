@@ -93,9 +93,9 @@ h2{font-size:18px;color:#162447;margin-bottom:12px;
   </div>
 </div>
 <script>
-var K = 'moki_v5';
-var BK = 'moki_bk5';
-var API = 'https://jsonblob.com';
+var K = 'moki_v6';
+var BK = 'moki_bk6';
+var API = 'https://jsonstorage.net';
 var db = JSON.parse(localStorage.getItem(K)) || {
   u: { moki: { p: '3', r: '재판장' } },
   intro: [],
@@ -132,7 +132,7 @@ function sync() {
         draw();
       }
     })
-    .catch(function() { st = '오프라인'; draw(); });
+    .catch(function() { st = '연결 지연'; draw(); });
 }
 
 function save() {
@@ -147,31 +147,40 @@ function save() {
   }).then(function(r) {
     st = r.ok ? '동기화 완료' : '저장 실패';
     draw();
-  });
+  }).catch(function() { st = '저장 오류'; draw(); });
 }
 
 function mkRoom() {
+  st = '연결 중...';
+  draw();
   fetch(API, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(db)
-  }).then(function(r) {
-    var loc = r.headers.get('Location') || r.headers.get('x-jsonblob');
-    if (loc) {
-      bid = loc.split('/').pop();
-      localStorage.setItem(BK, bid);
-      history.replaceState({}, '', location.pathname + '?db=' + bid);
-      st = '공용 서버 생성됨';
-      alert('실시간 공유가 켜졌습니다! [공유 링크 복사]를 눌러 보내세요.');
+  }).then(function(r) { return r.json(); })
+    .then(function(res) {
+      var u = res && (res.uri || res.id || '');
+      if (u) {
+        bid = u.indexOf('/') > -1 ? u.split('/').slice(-2).join('/') : u;
+        localStorage.setItem(BK, bid);
+        history.replaceState({}, '', location.pathname + '?db=' + encodeURIComponent(bid));
+        st = '공용 서버 생성됨';
+        alert('실시간 공유가 켜졌습니다! [공유 링크 복사]를 눌러 친구에게 보내세요.');
+        draw();
+      } else {
+        st = '생성 실패';
+        draw();
+        alert('서버 응답을 받지 못했습니다. 다시 시도해 주세요.');
+      }
+    }).catch(function() {
+      st = '네트워크 차단됨';
       draw();
-    } else {
-      alert('서버 응답 오류입니다. 다시 눌러주세요.');
-    }
-  }).catch(function() { alert('네트워크 오류입니다.'); });
+      alert('외부 브라우저(크롬/삼성 인터넷)에서 열어서 다시 눌러주세요.');
+    });
 }
 
 function share() {
-  var u = bid ? location.origin + location.pathname + '?db=' + bid : location.href;
+  var u = bid ? location.origin + location.pathname + '?db=' + encodeURIComponent(bid) : location.href;
   if (navigator.clipboard) {
     navigator.clipboard.writeText(u).then(function() {
       alert('링크 복사됨:\n' + u);
