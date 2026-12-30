@@ -7,32 +7,51 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
 body{background:#f3f5f8;color:#1a202c}
-header{background:#162447;color:#fff;padding:18px;text-align:center;border-bottom:4px solid #c59b27}
-.bar{background:#1f305e;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:13px}
-.bar button{background:#c59b27;color:#162447;border:0;padding:5px 10px;border-radius:5px;font-weight:bold}
-.sbar{background:#e2e8f0;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
-.sbar button{background:#162447;color:#fff;border:0;padding:4px 9px;border-radius:4px;font-weight:bold}
+header{background:#162447;color:#fff;padding:18px;text-align:center}
+.bar{background:#1f305e;color:#fff;padding:10px 14px;
+  display:flex;justify-content:space-between;align-items:center}
+.bar button{background:#c59b27;color:#162447;border:0;
+  padding:6px 12px;border-radius:5px;font-weight:bold}
+.sbar{background:#e2e8f0;padding:8px 14px;font-size:12px;
+  display:flex;justify-content:space-between;align-items:center}
+.sbar button{background:#162447;color:#fff;border:0;
+  padding:5px 10px;border-radius:4px;font-weight:bold}
 nav{display:flex;background:#fff;border-bottom:1px solid #cbd5e1}
-nav button{flex:1;padding:13px;border:0;background:0;font-weight:bold;color:#475569;border-bottom:3px solid transparent}
+nav button{flex:1;padding:13px;border:0;background:0;
+  font-weight:bold;color:#475569;border-bottom:3px solid transparent}
 nav button.on{color:#162447;border-color:#162447}
 main{max-width:680px;margin:16px auto;padding:0 14px}
-.card{background:#fff;border-radius:10px;padding:18px;border:1px solid #e2e8f0}
-h2{font-size:18px;color:#162447;margin-bottom:12px;border-left:4px solid #c59b27;padding-left:8px}
-.motto{text-align:center;font-size:24px;font-weight:900;color:#162447;padding:22px;background:#f8fafc;border:1px dashed #94a3b8;border-radius:8px;letter-spacing:2px}
-.item{padding:12px;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:8px;cursor:pointer}
+.card{background:#fff;border-radius:10px;padding:18px}
+h2{font-size:18px;color:#162447;margin-bottom:12px;
+  border-left:4px solid #c59b27;padding-left:8px}
+.motto{text-align:center;font-size:24px;font-weight:900;
+  color:#162447;padding:22px;background:#f8fafc;
+  border:1px dashed #94a3b8;border-radius:8px;letter-spacing:2px}
+.item{padding:12px;border:1px solid #e2e8f0;
+  border-radius:8px;margin-bottom:8px;cursor:pointer}
 .hi{background:#fef9c3;border-left:4px solid #eab308;font-weight:900}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.det{display:none;margin-top:8px;padding-top:8px;border-top:1px solid #e2e8f0;font-size:13px;font-weight:normal;white-space:pre-line;color:#334155}
+.top{display:flex;justify-content:space-between;align-items:center}
+.det{display:none;margin-top:8px;padding-top:8px;
+  border-top:1px solid #e2e8f0;font-size:13px;
+  font-weight:normal;white-space:pre-line;color:#334155}
 .item.open .det{display:block}
-.del{background:#ef4444;color:#fff;border:0;padding:3px 8px;border-radius:4px;font-size:12px}
-.box{background:#f8fafc;padding:12px;border-radius:8px;border:1px solid #cbd5e1;margin-top:12px}
-.box input,.box textarea{width:100%;padding:8px;margin-bottom:6px;border:1px solid #cbd5e1;border-radius:5px}
-.box button{width:100%;padding:9px;background:#162447;color:#fff;border:0;border-radius:5px;font-weight:bold}
-.bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);justify-content:center;align-items:center;padding:16px}
+.del{background:#ef4444;color:#fff;border:0;
+  padding:4px 8px;border-radius:4px;font-size:12px}
+.box{background:#f8fafc;padding:12px;border-radius:8px;
+  border:1px solid #cbd5e1;margin-top:12px}
+.box input,.box textarea{width:100%;padding:8px;
+  margin-bottom:6px;border:1px solid #cbd5e1;border-radius:5px}
+.box button{width:100%;padding:9px;background:#162447;
+  color:#fff;border:0;border-radius:5px;font-weight:bold}
+.bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);
+  justify-content:center;align-items:center;padding:16px}
 .bg.on{display:flex}
-.md{background:#fff;padding:18px;border-radius:10px;width:100%;max-width:320px}
-.md input{width:100%;padding:9px;margin:6px 0;border:1px solid #cbd5e1;border-radius:5px}
-.md button{width:48%;padding:9px;border:0;border-radius:5px;font-weight:bold;margin-top:6px}
+.md{background:#fff;padding:18px;border-radius:10px;
+  width:100%;max-width:320px}
+.md input{width:100%;padding:9px;margin:6px 0;
+  border:1px solid #cbd5e1;border-radius:5px}
+.md button{width:48%;padding:9px;border:0;
+  border-radius:5px;font-weight:bold;margin-top:6px}
 </style>
 </head>
 <body>
@@ -45,85 +64,223 @@ h2{font-size:18px;color:#162447;margin-bottom:12px;border-left:4px solid #c59b27
   <button onclick="tab('comp',this)">고소장 기록</button>
 </nav>
 <main>
-  <section id="s-intro" class="card"><h2>법원 소개</h2><div class="motto">공정.모퀴.심판</div><div id="l-intro" style="margin-top:12px"></div><div id="a-intro"></div></section>
-  <section id="s-trial" class="card" style="display:none"><h2>재판 안내</h2><div id="l-trial"></div><div id="a-trial"></div></section>
-  <section id="s-comp" class="card" style="display:none"><h2>고소장 기록</h2><div id="l-comp"></div><div id="a-comp"></div></section>
+  <section id="s-intro" class="card">
+    <h2>법원 소개</h2>
+    <div class="motto">공정.모퀴.심판</div>
+    <div id="l-intro" style="margin-top:12px"></div>
+    <div id="a-intro"></div>
+  </section>
+  <section id="s-trial" class="card" style="display:none">
+    <h2>재판 안내</h2>
+    <div id="l-trial"></div>
+    <div id="a-trial"></div>
+  </section>
+  <section id="s-comp" class="card" style="display:none">
+    <h2>고소장 기록</h2>
+    <div id="l-comp"></div>
+    <div id="a-comp"></div>
+  </section>
 </main>
-<div class="bg" id="bg"><div class="md"><h3 id="mt">로그인</h3><input id="uid" placeholder="아이디"><input id="upw" type="password" placeholder="비밀번호"><div style="display:flex;justify-content:space-between"><button style="background:#162447;color:#fff" onclick="auth()">확인</button><button onclick="bg.classList.remove('on')">닫기</button></div></div></div>
+<div class="bg" id="bg">
+  <div class="md">
+    <h3 id="mt">로그인</h3>
+    <input id="uid" placeholder="아이디">
+    <input id="upw" type="password" placeholder="비밀번호">
+    <div style="display:flex;justify-content:space-between">
+      <button style="background:#162447;color:#fff" onclick="auth()">확인</button>
+      <button onclick="closeM()">닫기</button>
+    </div>
+  </div>
+</div>
 <script>
-const K='moki_v3', BK='moki_bk';
-let db=JSON.parse(localStorage.getItem(K))||{
-  u:{moki:{p:'3',r:'재판장'}},intro:[],
-  trial:[{id:1,t:'김범준 수요일 모퀴지방법원에서 1차 공판 예정',d:'피고소인 김범준 1차 공판이 수요일 모퀴지방법원에서 예정되어 있습니다.',hi:1}],
-  comp:[{id:1,t:'김범준:모퀴세계관 확장 및 모퀴의 존엄성 훼손',d:'사건번호: 모퀴-2026-001\n고소인: 박민호\n피고소인: 권범준(김범준)\n내용: 모퀴 대도감 무분별한 파생 설정 및 또퀴 모퀴스톰 사건 조사 요청'}]
+var K = 'moki_v5';
+var BK = 'moki_bk5';
+var API = 'https://jsonblob.com';
+var db = JSON.parse(localStorage.getItem(K)) || {
+  u: { moki: { p: '3', r: '재판장' } },
+  intro: [],
+  trial: [{
+    id: 1,
+    t: '김범준 수요일 모퀴지방법원에서 1차 공판 예정',
+    d: '피고소인 김범준 1차 공판이 수요일 예정되어 있습니다.',
+    hi: 1
+  }],
+  comp: [{
+    id: 1,
+    t: '김범준:모퀴세계관 확장 및 모퀴의 존엄성 훼손',
+    d: '사건번호: 모퀴-2026-001\n고소인: 박민호\n피고소인: 권범준(김범준)'
+  }]
 };
-let me=JSON.parse(localStorage.getItem(K+'_u'))||null;
-let bid=new URLSearchParams(location.search).get('db')||localStorage.getItem(BK)||'';
-if(bid)localStorage.setItem(BK,bid);
-let st=bid?'공용 서버 연결됨':'내 폰 전용', mode='in';
+var me = JSON.parse(localStorage.getItem(K + '_u')) || null;
+var q = new URLSearchParams(location.search);
+var bid = q.get('db') || localStorage.getItem(BK) || '';
+if (bid) localStorage.setItem(BK, bid);
+var st = bid ? '공용 서버 연결됨' : '내 폰 전용';
+var mode = 'in';
 
-async function sync(){
-  if(!bid)return;
-  try{
-    let r=await fetch('https://jsonblob.com);
-    if(r.ok){db=await r.json();if(!db.u)db.u={};db.u.moki={p:'3',r:'재판장'};localStorage.setItem(K,JSON.stringify(db));st='동기화 완료';}
-  }catch(e){st='오프라인';}
-  draw();
+function sync() {
+  if (!bid) return;
+  fetch(API + '/' + bid)
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(d) {
+      if (d && d.trial) {
+        db = d;
+        if (!db.u) db.u = {};
+        db.u.moki = { p: '3', r: '재판장' };
+        localStorage.setItem(K, JSON.stringify(db));
+        st = '동기화 완료';
+        draw();
+      }
+    })
+    .catch(function() { st = '오프라인'; draw(); });
 }
-async function save(){
-  localStorage.setItem(K,JSON.stringify(db));
-  localStorage.setItem(K+'_u',JSON.stringify(me));
+
+function save() {
+  localStorage.setItem(K, JSON.stringify(db));
+  localStorage.setItem(K + '_u', JSON.stringify(me));
   draw();
-  if(bid){
-    try{
-      let r=await fetch('https://jsonblob.com,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(db)});
-      st=r.ok?'동기화 완료':'저장 실패';
-    }catch(e){st='저장 오류';}
+  if (!bid) return;
+  fetch(API + '/' + bid, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(db)
+  }).then(function(r) {
+    st = r.ok ? '동기화 완료' : '저장 실패';
     draw();
-  }
-}
-async function mkRoom(){
-  try{
-    let r=await fetch('https://jsonblob.com',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(db)});
-    let loc=r.headers.get('Location')||r.headers.get('x-jsonblob');
-    if(loc){
-      bid=loc.split('/').pop();localStorage.setItem(BK,bid);
-      history.replaceState({},'',location.pathname+'?db='+bid);
-      st='공용 서버 생성됨';alert('공용 서버 연결 완료! [공유 링크 복사]를 눌러 친구에게 보내세요.');draw();
-    }else alert('서버 생성 실패, 다시 눌러주세요.');
-  }catch(e){alert('네트워크 오류');}
-}
-function share(){
-  let u=bid?location.origin+location.pathname+'?db='+bid:location.href;
-  navigator.clipboard?navigator.clipboard.writeText(u).then(()=>alert('링크 복사됨:\n'+u)):prompt('복사하세요:',u);
-}
-function tab(n,b){
-  ['intro','trial','comp'].forEach(x=>document.getElementById('s-'+x).style.display=x==n?'block':'none');
-  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-}
-function openM(m){mode=m;mt.innerText=m=='in'?'로그인':'회원가입';uid.value='';upw.value='';bg.classList.add('on');}
-async function auth(){
-  let i=uid.value.trim(),p=upw.value.trim();if(!i||!p)return alert('입력하세요');
-  if(mode=='up'){if(db.u[i])return alert('중복 아이디');db.u[i]={p,r:'일반회원'};me={i,r:'일반회원'};}
-  else{if(!db.u[i]||db.u[i].p!=p)return alert('정보 불일치');me={i,r:db.u[i].r};}
-  bg.classList.remove('on');await save();
-}
-function out(){me=null;localStorage.removeItem(K+'_u');draw();}
-async function add(s){
-  let t=document.getElementById('t-'+s).value.trim(),d=document.getElementById('d-'+s).value.trim();
-  if(!t)return alert('제목 입력');db[s].push({id:Date.now(),t,d,hi:s=='trial'});await save();
-}
-async function del(s,id,e){e.stopPropagation();if(confirm('삭제할까요?')){db[s]=db[s].filter(x=>x.id!=id);await save();}}
-function draw(){
-  let j=me&&me.r=='재판장';
-  bar.innerHTML=me?`<span><b>${me.i}</b> (${me.r})</span><button onclick="out()">로그아웃</button>`:`<span>방문자</span><div><button onclick="openM('in')">로그인</button> <button onclick="openM('up')">회원가입</button></div>`;
-  sbar.innerHTML=bid?`<span>🌐 ${st}</span><div><button onclick="sync()">새로고침</button> <button onclick="share()">공유 링크 복사</button></div>`:`<span>📱 ${st}</span>${j?'<button onclick="mkRoom()">실시간 공유 켜기</button>':''}`;
-  ['intro','trial','comp'].forEach(s=>{
-    document.getElementById('l-'+s).innerHTML=db[s].map(x=>`<div class="item ${x.hi?'hi':''}" onclick="this.classList.toggle('open')"><div class="top"><span>${x.t}</span>${j?`<button class="del" onclick="del('${s}',${x.id},event)">삭제</button>`:''}</div>${x.d?`<div class="det">${x.d}</div>`:''}</div>`).join('');
-    document.getElementById('a-'+s).innerHTML=j?`<div class="box"><input id="t-${s}" placeholder="새 글 제목"><textarea id="d-${s}" rows="2" placeholder="상세 내용"></textarea><button onclick="add('${s}')">+ 글 추가</button></div>`:'';
   });
 }
-draw();if(bid)sync();
+
+function mkRoom() {
+  fetch(API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(db)
+  }).then(function(r) {
+    var loc = r.headers.get('Location') || r.headers.get('x-jsonblob');
+    if (loc) {
+      bid = loc.split('/').pop();
+      localStorage.setItem(BK, bid);
+      history.replaceState({}, '', location.pathname + '?db=' + bid);
+      st = '공용 서버 생성됨';
+      alert('실시간 공유가 켜졌습니다! [공유 링크 복사]를 눌러 보내세요.');
+      draw();
+    } else {
+      alert('서버 응답 오류입니다. 다시 눌러주세요.');
+    }
+  }).catch(function() { alert('네트워크 오류입니다.'); });
+}
+
+function share() {
+  var u = bid ? location.origin + location.pathname + '?db=' + bid : location.href;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(u).then(function() {
+      alert('링크 복사됨:\n' + u);
+    });
+  } else {
+    prompt('복사하세요:', u);
+  }
+}
+
+function tab(n, b) {
+  ['intro', 'trial', 'comp'].forEach(function(x) {
+    document.getElementById('s-' + x).style.display = (x === n) ? 'block' : 'none';
+  });
+  document.querySelectorAll('nav button').forEach(function(x) {
+    x.classList.remove('on');
+  });
+  b.classList.add('on');
+}
+
+function openM(m) {
+  mode = m;
+  document.getElementById('mt').innerText = (m === 'in') ? '로그인' : '회원가입';
+  document.getElementById('uid').value = '';
+  document.getElementById('upw').value = '';
+  document.getElementById('bg').classList.add('on');
+}
+
+function closeM() {
+  document.getElementById('bg').classList.remove('on');
+}
+
+function auth() {
+  var i = document.getElementById('uid').value.trim();
+  var p = document.getElementById('upw').value.trim();
+  if (!i || !p) return alert('아이디와 비밀번호를 입력하세요');
+  if (mode === 'up') {
+    if (db.u[i]) return alert('이미 있는 아이디입니다');
+    db.u[i] = { p: p, r: '일반회원' };
+    me = { i: i, r: '일반회원' };
+  } else {
+    if (!db.u[i] || db.u[i].p !== p) return alert('틀렸습니다');
+    me = { i: i, r: db.u[i].r };
+  }
+  closeM();
+  save();
+}
+
+function out() {
+  me = null;
+  localStorage.removeItem(K + '_u');
+  draw();
+}
+
+function add(s) {
+  var t = document.getElementById('t-' + s).value.trim();
+  var d = document.getElementById('d-' + s).value.trim();
+  if (!t) return alert('제목을 입력하세요');
+  db[s].push({ id: Date.now(), t: t, d: d, hi: (s === 'trial') });
+  save();
+}
+
+function del(s, id, e) {
+  e.stopPropagation();
+  if (confirm('삭제할까요?')) {
+    db[s] = db[s].filter(function(x) { return x.id !== id; });
+    save();
+  }
+}
+
+function draw() {
+  var j = me && me.r === '재판장';
+  var bar = document.getElementById('bar');
+  var sbar = document.getElementById('sbar');
+  if (me) {
+    bar.innerHTML = '<span><b>' + me.i + '</b> (' + me.r + ')</span>' +
+      '<button onclick="out()">로그아웃</button>';
+  } else {
+    bar.innerHTML = '<span>방문자</span><div>' +
+      '<button onclick="openM(\'in\')">로그인</button> ' +
+      '<button onclick="openM(\'up\')">회원가입</button></div>';
+  }
+  if (bid) {
+    sbar.innerHTML = '<span>🌐 ' + st + '</span><div>' +
+      '<button onclick="sync()">새로고침</button> ' +
+      '<button onclick="share()">공유 링크 복사</button></div>';
+  } else {
+    sbar.innerHTML = '<span>📱 ' + st + '</span>' +
+      (j ? '<button onclick="mkRoom()">실시간 공유 켜기</button>' : '');
+  }
+  ['intro', 'trial', 'comp'].forEach(function(s) {
+    var html = '';
+    db[s].forEach(function(x) {
+      html += '<div class="item ' + (x.hi ? 'hi' : '') + '" onclick="this.classList.toggle(\'open\')">';
+      html += '<div class="top"><span>' + x.t + '</span>';
+      if (j) html += '<button class="del" onclick="del(\'' + s + '\',' + x.id + ',event)">삭제</button>';
+      html += '</div>';
+      if (x.d) html += '<div class="det">' + x.d + '</div>';
+      html += '</div>';
+    });
+    document.getElementById('l-' + s).innerHTML = html;
+    document.getElementById('a-' + s).innerHTML = j ?
+      '<div class="box"><input id="t-' + s + '" placeholder="새 글 제목">' +
+      '<textarea id="d-' + s + '" rows="2" placeholder="상세 내용"></textarea>' +
+      '<button onclick="add(\'' + s + '\')">+ 글 추가</button></div>' : '';
+  });
+}
+
+draw();
+if (bid) sync();
 </script>
 </body>
 </html>
