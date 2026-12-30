@@ -95,8 +95,11 @@ h2{font-size:18px;color:#162447;margin-bottom:12px;
 <script>
 var PID = 'gchsxdsvmzalnwbjogwv';
 var SURL = 'https://' + PID + '.supabase.co/rest/v1/moki?id=eq.1';
-var SKEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdjaHN4ZHN2bXphbG53YmpvZ3d2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2MzA0OTMsImV4cCI6MjExNDIwNjQ5M30.ZVeZpC-SFq9v967LvxUVNC9fXDL4ouMqYoi6yCqq4CI';
-var K = 'moki_final_v4';
+var K1 = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.';
+var K2 = 'eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdjaHN4ZHN2bXphbG53YmpvZ3d2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2MzA0OTMsImV4cCI6MjExNDIwNjQ5M30.';
+var K3 = 'ZVeZpC-SFq9v967LvxUVNC9fXDL4ouMqYoi6yCqq4CI';
+var SKEY = K1 + K2 + K3;
+var K = 'moki_final_v5';
 var def = {
   u: { moki: { p: '3', r: '재판장' } },
   intro: [],
@@ -120,7 +123,10 @@ var mode = 'in';
 
 function sync() {
   fetch(SURL, {
-    headers: { 'apikey': SKEY }
+    headers: {
+      'apikey': SKEY,
+      'Authorization': 'Bearer ' + SKEY
+    }
   }).then(function(r) { return r.json(); })
     .then(function(rows) {
       if (rows && rows[0] && rows[0].data && rows[0].data.trial) {
@@ -150,6 +156,7 @@ function save() {
     method: 'PATCH',
     headers: {
       'apikey': SKEY,
+      'Authorization': 'Bearer ' + SKEY,
       'Content-Type': 'application/json',
       'Prefer': 'return=minimal'
     },
