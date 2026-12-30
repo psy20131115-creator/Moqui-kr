@@ -15,7 +15,7 @@ header{background:#162447;color:#fff;padding:18px;text-align:center}
 .sbar{background:#e2e8f0;padding:8px 14px;font-size:12px;
   display:flex;justify-content:space-between;align-items:center}
 .sbar button{background:#162447;color:#fff;border:0;
-  padding:5px 10px;border-radius:4px;font-weight:bold}
+  padding:6px 11px;border-radius:4px;font-weight:bold}
 nav{display:flex;background:#fff;border-bottom:1px solid #cbd5e1}
 nav button{flex:1;padding:13px;border:0;background:0;
   font-weight:bold;color:#475569;border-bottom:3px solid transparent}
@@ -93,10 +93,8 @@ h2{font-size:18px;color:#162447;margin-bottom:12px;
   </div>
 </div>
 <script>
-var K = 'moki_v6';
-var BK = 'moki_bk6';
-var API = 'https://jsonstorage.net';
-var db = JSON.parse(localStorage.getItem(K)) || {
+var K = 'moki_v7';
+var def = {
   u: { moki: { p: '3', r: '재판장' } },
   intro: [],
   trial: [{
@@ -111,82 +109,46 @@ var db = JSON.parse(localStorage.getItem(K)) || {
     d: '사건번호: 모퀴-2026-001\n고소인: 박민호\n피고소인: 권범준(김범준)'
   }]
 };
-var me = JSON.parse(localStorage.getItem(K + '_u')) || null;
-var q = new URLSearchParams(location.search);
-var bid = q.get('db') || localStorage.getItem(BK) || '';
-if (bid) localStorage.setItem(BK, bid);
-var st = bid ? '공용 서버 연결됨' : '내 폰 전용';
-var mode = 'in';
 
-function sync() {
-  if (!bid) return;
-  fetch(API + '/' + bid)
-    .then(function(r) { return r.ok ? r.json() : null; })
-    .then(function(d) {
-      if (d && d.trial) {
-        db = d;
-        if (!db.u) db.u = {};
-        db.u.moki = { p: '3', r: '재판장' };
-        localStorage.setItem(K, JSON.stringify(db));
-        st = '동기화 완료';
-        draw();
-      }
-    })
-    .catch(function() { st = '연결 지연'; draw(); });
+function enc(obj) {
+  return btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
 }
+function dec(str) {
+  return JSON.parse(decodeURIComponent(escape(atob(str))));
+}
+
+var db = null;
+var h = location.hash.slice(1);
+if (h) {
+  try {
+    db = dec(h);
+    localStorage.setItem(K, JSON.stringify(db));
+  } catch (e) {}
+}
+if (!db) {
+  db = JSON.parse(localStorage.getItem(K)) || def;
+}
+if (!db.u) db.u = {};
+db.u.moki = { p: '3', r: '재판장' };
+
+var me = JSON.parse(localStorage.getItem(K + '_u')) || null;
+var mode = 'in';
 
 function save() {
   localStorage.setItem(K, JSON.stringify(db));
   localStorage.setItem(K + '_u', JSON.stringify(me));
+  history.replaceState(null, '', '#' + enc(db));
   draw();
-  if (!bid) return;
-  fetch(API + '/' + bid, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(db)
-  }).then(function(r) {
-    st = r.ok ? '동기화 완료' : '저장 실패';
-    draw();
-  }).catch(function() { st = '저장 오류'; draw(); });
-}
-
-function mkRoom() {
-  st = '연결 중...';
-  draw();
-  fetch(API, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(db)
-  }).then(function(r) { return r.json(); })
-    .then(function(res) {
-      var u = res && (res.uri || res.id || '');
-      if (u) {
-        bid = u.indexOf('/') > -1 ? u.split('/').slice(-2).join('/') : u;
-        localStorage.setItem(BK, bid);
-        history.replaceState({}, '', location.pathname + '?db=' + encodeURIComponent(bid));
-        st = '공용 서버 생성됨';
-        alert('실시간 공유가 켜졌습니다! [공유 링크 복사]를 눌러 친구에게 보내세요.');
-        draw();
-      } else {
-        st = '생성 실패';
-        draw();
-        alert('서버 응답을 받지 못했습니다. 다시 시도해 주세요.');
-      }
-    }).catch(function() {
-      st = '네트워크 차단됨';
-      draw();
-      alert('외부 브라우저(크롬/삼성 인터넷)에서 열어서 다시 눌러주세요.');
-    });
 }
 
 function share() {
-  var u = bid ? location.origin + location.pathname + '?db=' + encodeURIComponent(bid) : location.href;
+  var u = location.origin + location.pathname + '#' + enc(db);
   if (navigator.clipboard) {
     navigator.clipboard.writeText(u).then(function() {
-      alert('링크 복사됨:\n' + u);
+      alert('최신 글이 포함된 공유 링크가 복사되었습니다! 카톡에 붙여넣어 보내세요.');
     });
   } else {
-    prompt('복사하세요:', u);
+    prompt('아래 주소를 복사해서 공유하세요:', u);
   }
 }
 
@@ -262,14 +224,8 @@ function draw() {
       '<button onclick="openM(\'in\')">로그인</button> ' +
       '<button onclick="openM(\'up\')">회원가입</button></div>';
   }
-  if (bid) {
-    sbar.innerHTML = '<span>🌐 ' + st + '</span><div>' +
-      '<button onclick="sync()">새로고침</button> ' +
-      '<button onclick="share()">공유 링크 복사</button></div>';
-  } else {
-    sbar.innerHTML = '<span>📱 ' + st + '</span>' +
-      (j ? '<button onclick="mkRoom()">실시간 공유 켜기</button>' : '');
-  }
+  sbar.innerHTML = '<span>⚖️ 모퀴중앙지방법원 공식 기록</span>' +
+    '<button onclick="share()">최신 공유 링크 복사</button>';
   ['intro', 'trial', 'comp'].forEach(function(s) {
     var html = '';
     db[s].forEach(function(x) {
@@ -289,7 +245,6 @@ function draw() {
 }
 
 draw();
-if (bid) sync();
 </script>
 </body>
 </html>
