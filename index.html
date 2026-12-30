@@ -2,216 +2,128 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>모퀴중앙지방법원</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif; }
-  body { background: #f3f5f8; color: #1a202c; line-height: 1.6; }
-  header { background: #162447; color: #fff; padding: 20px 16px; text-align: center; border-bottom: 4px solid #c59b27; }
-  header h1 { font-size: 1.5rem; letter-spacing: 1px; }
-  header p { font-size: 0.85rem; color: #cbd5e1; margin-top: 4px; }
-  .auth-bar { background: #1f305e; color: #fff; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; flex-wrap: wrap; gap: 8px; }
-  .auth-bar button { background: #c59b27; color: #162447; border: none; padding: 6px 12px; border-radius: 6px; font-weight: bold; cursor: pointer; }
-  .auth-bar button.sec { background: #334155; color: #fff; }
-  nav { display: flex; background: #fff; border-bottom: 1px solid #cbd5e1; position: sticky; top: 0; z-index: 10; }
-  nav button { flex: 1; padding: 14px 8px; border: none; background: none; font-size: 0.95rem; font-weight: bold; color: #475569; cursor: pointer; border-bottom: 3px solid transparent; }
-  nav button.active { color: #162447; border-bottom-color: #162447; background: #f8fafc; }
-  main { max-width: 720px; margin: 20px auto; padding: 0 16px 40px; }
-  .card { background: #fff; border-radius: 10px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
-  .card h2 { font-size: 1.15rem; color: #162447; margin-bottom: 12px; border-left: 4px solid #c59b27; padding-left: 10px; }
-  .motto { text-align: center; font-size: 1.6rem; font-weight: 800; color: #162447; padding: 24px 10px; letter-spacing: 3px; background: #f8fafc; border-radius: 8px; border: 1px dashed #94a3b8; }
-  .notice-highlight { font-weight: 900; font-size: 1.05rem; color: #111; background: #fef9c3; padding: 14px; border-radius: 8px; border-left: 4px solid #eab308; margin-bottom: 10px; }
-  .item { padding: 14px; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 10px; background: #fff; cursor: pointer; }
-  .item:hover { border-color: #94a3b8; }
-  .item-title { font-weight: bold; color: #162447; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .item-detail { margin-top: 10px; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 0.9rem; color: #334155; display: none; white-space: pre-line; }
-  .item.open .item-detail { display: block; }
-  .del-btn { background: #ef4444; color: #fff; border: none; padding: 4px 10px; border-radius: 4px; font-size: 0.8rem; cursor: pointer; }
-  .add-box { background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid #cbd5e1; margin-top: 14px; }
-  .add-box input, .add-box textarea { width: 100%; padding: 10px; margin-bottom: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem; }
-  .add-box button { background: #162447; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; width: 100%; }
-  .badge { background: #c59b27; color: #162447; font-size: 0.75rem; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
-  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; padding: 16px; z-index: 50; }
-  .modal-bg.show { display: flex; }
-  .modal { background: #fff; padding: 20px; border-radius: 10px; width: 100%; max-width: 360px; }
-  .modal h3 { margin-bottom: 12px; color: #162447; }
-  .modal input { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #cbd5e1; border-radius: 6px; }
-  .modal-btns { display: flex; gap: 8px; }
-  .modal-btns button { flex: 1; padding: 10px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#f3f5f8;color:#1a202c}
+header{background:#162447;color:#fff;padding:18px;text-align:center;border-bottom:4px solid #c59b27}
+.bar{background:#1f305e;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.bar button{background:#c59b27;color:#162447;border:0;padding:5px 10px;border-radius:5px;font-weight:bold}
+.sbar{background:#e2e8f0;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.sbar button{background:#162447;color:#fff;border:0;padding:4px 9px;border-radius:4px;font-weight:bold}
+nav{display:flex;background:#fff;border-bottom:1px solid #cbd5e1}
+nav button{flex:1;padding:13px;border:0;background:0;font-weight:bold;color:#475569;border-bottom:3px solid transparent}
+nav button.on{color:#162447;border-color:#162447}
+main{max-width:680px;margin:16px auto;padding:0 14px}
+.card{background:#fff;border-radius:10px;padding:18px;border:1px solid #e2e8f0}
+h2{font-size:18px;color:#162447;margin-bottom:12px;border-left:4px solid #c59b27;padding-left:8px}
+.motto{text-align:center;font-size:24px;font-weight:900;color:#162447;padding:22px;background:#f8fafc;border:1px dashed #94a3b8;border-radius:8px;letter-spacing:2px}
+.item{padding:12px;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:8px;cursor:pointer}
+.hi{background:#fef9c3;border-left:4px solid #eab308;font-weight:900}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.det{display:none;margin-top:8px;padding-top:8px;border-top:1px solid #e2e8f0;font-size:13px;font-weight:normal;white-space:pre-line;color:#334155}
+.item.open .det{display:block}
+.del{background:#ef4444;color:#fff;border:0;padding:3px 8px;border-radius:4px;font-size:12px}
+.box{background:#f8fafc;padding:12px;border-radius:8px;border:1px solid #cbd5e1;margin-top:12px}
+.box input,.box textarea{width:100%;padding:8px;margin-bottom:6px;border:1px solid #cbd5e1;border-radius:5px}
+.box button{width:100%;padding:9px;background:#162447;color:#fff;border:0;border-radius:5px;font-weight:bold}
+.bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);justify-content:center;align-items:center;padding:16px}
+.bg.on{display:flex}
+.md{background:#fff;padding:18px;border-radius:10px;width:100%;max-width:320px}
+.md input{width:100%;padding:9px;margin:6px 0;border:1px solid #cbd5e1;border-radius:5px}
+.md button{width:48%;padding:9px;border:0;border-radius:5px;font-weight:bold;margin-top:6px}
 </style>
 </head>
 <body>
-
-<header>
-  <h1>⚖️ 모퀴중앙지방법원</h1>
-  <p>MOKI CENTRAL DISTRICT COURT</p>
-</header>
-
-<div class="auth-bar" id="authBar"></div>
-
+<header><h1>⚖️ 모퀴중앙지방법원</h1></header>
+<div class="bar" id="bar"></div>
+<div class="sbar" id="sbar"></div>
 <nav>
-  <button class="active" onclick="showTab('intro', this)">법원 소개</button>
-  <button onclick="showTab('trial', this)">재판 안내</button>
-  <button onclick="showTab('complaint', this)">고소장 기록</button>
+  <button class="on" onclick="tab('intro',this)">법원 소개</button>
+  <button onclick="tab('trial',this)">재판 안내</button>
+  <button onclick="tab('comp',this)">고소장 기록</button>
 </nav>
-
 <main>
-  <section id="tab-intro" class="card">
-    <h2>법원 소개</h2>
-    <div class="motto">공정.모퀴.심판</div>
-    <div id="intro-list" style="margin-top:14px;"></div>
-    <div id="intro-admin"></div>
-  </section>
-
-  <section id="tab-trial" class="card" style="display:none;">
-    <h2>재판 안내</h2>
-    <div id="trial-list"></div>
-    <div id="trial-admin"></div>
-  </section>
-
-  <section id="tab-complaint" class="card" style="display:none;">
-    <h2>고소장 기록</h2>
-    <p style="font-size:0.82rem; color:#64748b; margin-bottom:10px;">항목을 누르면 상세 사건 내용을 볼 수 있습니다.</p>
-    <div id="complaint-list"></div>
-    <div id="complaint-admin"></div>
-  </section>
+  <section id="s-intro" class="card"><h2>법원 소개</h2><div class="motto">공정.모퀴.심판</div><div id="l-intro" style="margin-top:12px"></div><div id="a-intro"></div></section>
+  <section id="s-trial" class="card" style="display:none"><h2>재판 안내</h2><div id="l-trial"></div><div id="a-trial"></div></section>
+  <section id="s-comp" class="card" style="display:none"><h2>고소장 기록</h2><div id="l-comp"></div><div id="a-comp"></div></section>
 </main>
-
-<div class="modal-bg" id="authModal">
-  <div class="modal">
-    <h3 id="modalTitle">로그인</h3>
-    <input type="text" id="userId" placeholder="아이디">
-    <input type="password" id="userPw" placeholder="비밀번호">
-    <div class="modal-btns">
-      <button style="background:#162447; color:#fff;" onclick="submitAuth()">확인</button>
-      <button style="background:#e2e8f0;" onclick="closeModal()">닫기</button>
-    </div>
-  </div>
-</div>
-
+<div class="bg" id="bg"><div class="md"><h3 id="mt">로그인</h3><input id="uid" placeholder="아이디"><input id="upw" type="password" placeholder="비밀번호"><div style="display:flex;justify-content:space-between"><button style="background:#162447;color:#fff" onclick="auth()">확인</button><button onclick="bg.classList.remove('on')">닫기</button></div></div></div>
 <script>
-const STORAGE_KEY = 'moki_court_v1';
-const defaultData = {
-  users: { moki: { pw: '3', role: '재판장' } },
-  currentUser: null,
-  intro: [],
-  trial: [
-    { id: 1, title: '김범준 수요일 모퀴지방법원에서 1차 공판 예정', detail: '피고소인 김범준에 대한 1차 공판이 수요일 모퀴지방법원에서 진행될 예정입니다.', bold: true }
-  ],
-  complaint: [
-    {
-      id: 1,
-      title: '김범준:모퀴세계관 확장 및 모퀴의 존엄성 훼손',
-      detail: '사건번호: 모퀴-2026-001\n사건명: 모퀴 대도감 무분별한 파생 설정 및 또퀴 모퀴스톰 사건\n고소인: 박민호 (모퀴벌레 개발자)\n피고소인: 권범준(김범준)\n고소 취지: 모퀴벌레를 또봇 형태로 제작하고 기존 모퀴 설정을 합성하여 모퀴 대도감의 설정을 과도하게 확장한 사건에 대해 조사 요청'
-    }
-  ]
+const K='moki_v3', BK='moki_bk';
+let db=JSON.parse(localStorage.getItem(K))||{
+  u:{moki:{p:'3',r:'재판장'}},intro:[],
+  trial:[{id:1,t:'김범준 수요일 모퀴지방법원에서 1차 공판 예정',d:'피고소인 김범준 1차 공판이 수요일 모퀴지방법원에서 예정되어 있습니다.',hi:1}],
+  comp:[{id:1,t:'김범준:모퀴세계관 확장 및 모퀴의 존엄성 훼손',d:'사건번호: 모퀴-2026-001\n고소인: 박민호\n피고소인: 권범준(김범준)\n내용: 모퀴 대도감 무분별한 파생 설정 및 또퀴 모퀴스톰 사건 조사 요청'}]
 };
+let me=JSON.parse(localStorage.getItem(K+'_u'))||null;
+let bid=new URLSearchParams(location.search).get('db')||localStorage.getItem(BK)||'';
+if(bid)localStorage.setItem(BK,bid);
+let st=bid?'공용 서버 연결됨':'내 폰 전용', mode='in';
 
-let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultData;
-if (!state.users.moki) state.users.moki = { pw: '3', role: '재판장' };
-
-function save() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  render();
+async function sync(){
+  if(!bid)return;
+  try{
+    let r=await fetch('https://jsonblob.com);
+    if(r.ok){db=await r.json();if(!db.u)db.u={};db.u.moki={p:'3',r:'재판장'};localStorage.setItem(K,JSON.stringify(db));st='동기화 완료';}
+  }catch(e){st='오프라인';}
+  draw();
 }
-
-function showTab(name, btn) {
-  ['intro', 'trial', 'complaint'].forEach(t => {
-    document.getElementById('tab-' + t).style.display = (t === name) ? 'block' : 'none';
-  });
-  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-}
-
-let authMode = 'login';
-function openModal(mode) {
-  authMode = mode;
-  document.getElementById('modalTitle').innerText = mode === 'login' ? '로그인' : '회원가입';
-  document.getElementById('userId').value = '';
-  document.getElementById('userPw').value = '';
-  document.getElementById('authModal').classList.add('show');
-}
-function closeModal() {
-  document.getElementById('authModal').classList.remove('show');
-}
-
-function submitAuth() {
-  const id = document.getElementById('userId').value.trim();
-  const pw = document.getElementById('userPw').value.trim();
-  if (!id || !pw) return alert('아이디와 비밀번호를 입력하세요.');
-
-  if (authMode === 'signup') {
-    if (state.users[id]) return alert('이미 존재하는 아이디입니다.');
-    state.users[id] = { pw, role: '일반회원' };
-    state.currentUser = { id, role: '일반회원' };
-    alert('회원가입 및 로그인 완료!');
-  } else {
-    const user = state.users[id];
-    if (!user || user.pw !== pw) return alert('아이디 또는 비밀번호가 틀렸습니다.');
-    state.currentUser = { id, role: user.role };
+async function save(){
+  localStorage.setItem(K,JSON.stringify(db));
+  localStorage.setItem(K+'_u',JSON.stringify(me));
+  draw();
+  if(bid){
+    try{
+      let r=await fetch('https://jsonblob.com,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(db)});
+      st=r.ok?'동기화 완료':'저장 실패';
+    }catch(e){st='저장 오류';}
+    draw();
   }
-  closeModal();
-  save();
 }
-
-function logout() {
-  state.currentUser = null;
-  save();
+async function mkRoom(){
+  try{
+    let r=await fetch('https://jsonblob.com',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(db)});
+    let loc=r.headers.get('Location')||r.headers.get('x-jsonblob');
+    if(loc){
+      bid=loc.split('/').pop();localStorage.setItem(BK,bid);
+      history.replaceState({},'',location.pathname+'?db='+bid);
+      st='공용 서버 생성됨';alert('공용 서버 연결 완료! [공유 링크 복사]를 눌러 친구에게 보내세요.');draw();
+    }else alert('서버 생성 실패, 다시 눌러주세요.');
+  }catch(e){alert('네트워크 오류');}
 }
-
-function addItem(section) {
-  const title = document.getElementById('title-' + section).value.trim();
-  const detail = document.getElementById('detail-' + section).value.trim();
-  if (!title) return alert('제목을 입력하세요.');
-  state[section].push({ id: Date.now(), title, detail, bold: section === 'trial' });
-  save();
+function share(){
+  let u=bid?location.origin+location.pathname+'?db='+bid:location.href;
+  navigator.clipboard?navigator.clipboard.writeText(u).then(()=>alert('링크 복사됨:\n'+u)):prompt('복사하세요:',u);
 }
-
-function delItem(section, id, e) {
-  e.stopPropagation();
-  if (!confirm('삭제하시겠습니까?')) return;
-  state[section] = state[section].filter(item => item.id !== id);
-  save();
+function tab(n,b){
+  ['intro','trial','comp'].forEach(x=>document.getElementById('s-'+x).style.display=x==n?'block':'none');
+  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
 }
-
-function render() {
-  const isJudge = state.currentUser && state.currentUser.role === '재판장';
-  const authBar = document.getElementById('authBar');
-  if (state.currentUser) {
-    authBar.innerHTML = `<span><strong>${state.currentUser.id}</strong>님 <span class="badge">${state.currentUser.role}</span></span>
-      <button class="sec" onclick="logout()">로그아웃</button>`;
-  } else {
-    authBar.innerHTML = `<span>방문자 모드</span>
-      <div><button onclick="openModal('login')">로그인</button> <button class="sec" onclick="openModal('signup')">회원가입</button></div>`;
-  }
-
-  ['intro', 'trial', 'complaint'].forEach(sec => {
-    const listEl = document.getElementById(sec + '-list');
-    listEl.innerHTML = state[sec].map(item => `
-      <div class="${item.bold ? 'notice-highlight' : 'item'}" onclick="this.classList.toggle('open')">
-        <div class="item-title">
-          <span>${item.title}</span>
-          ${isJudge ? `<button class="del-btn" onclick="delItem('${sec}', ${item.id}, event)">삭제</button>` : ''}
-        </div>
-        ${item.detail ? `<div class="item-detail">${item.detail}</div>` : ''}
-      </div>
-    `).join('');
-
-    const adminEl = document.getElementById(sec + '-admin');
-    if (isJudge) {
-      adminEl.innerHTML = `
-        <div class="add-box">
-          <input id="title-${sec}" placeholder="새 글 제목 입력">
-          <textarea id="detail-${sec}" rows="2" placeholder="상세 내용 (선택)"></textarea>
-          <button onclick="addItem('${sec}')">+ 재판장 권한으로 글 추가</button>
-        </div>`;
-    } else {
-      adminEl.innerHTML = '';
-    }
+function openM(m){mode=m;mt.innerText=m=='in'?'로그인':'회원가입';uid.value='';upw.value='';bg.classList.add('on');}
+async function auth(){
+  let i=uid.value.trim(),p=upw.value.trim();if(!i||!p)return alert('입력하세요');
+  if(mode=='up'){if(db.u[i])return alert('중복 아이디');db.u[i]={p,r:'일반회원'};me={i,r:'일반회원'};}
+  else{if(!db.u[i]||db.u[i].p!=p)return alert('정보 불일치');me={i,r:db.u[i].r};}
+  bg.classList.remove('on');await save();
+}
+function out(){me=null;localStorage.removeItem(K+'_u');draw();}
+async function add(s){
+  let t=document.getElementById('t-'+s).value.trim(),d=document.getElementById('d-'+s).value.trim();
+  if(!t)return alert('제목 입력');db[s].push({id:Date.now(),t,d,hi:s=='trial'});await save();
+}
+async function del(s,id,e){e.stopPropagation();if(confirm('삭제할까요?')){db[s]=db[s].filter(x=>x.id!=id);await save();}}
+function draw(){
+  let j=me&&me.r=='재판장';
+  bar.innerHTML=me?`<span><b>${me.i}</b> (${me.r})</span><button onclick="out()">로그아웃</button>`:`<span>방문자</span><div><button onclick="openM('in')">로그인</button> <button onclick="openM('up')">회원가입</button></div>`;
+  sbar.innerHTML=bid?`<span>🌐 ${st}</span><div><button onclick="sync()">새로고침</button> <button onclick="share()">공유 링크 복사</button></div>`:`<span>📱 ${st}</span>${j?'<button onclick="mkRoom()">실시간 공유 켜기</button>':''}`;
+  ['intro','trial','comp'].forEach(s=>{
+    document.getElementById('l-'+s).innerHTML=db[s].map(x=>`<div class="item ${x.hi?'hi':''}" onclick="this.classList.toggle('open')"><div class="top"><span>${x.t}</span>${j?`<button class="del" onclick="del('${s}',${x.id},event)">삭제</button>`:''}</div>${x.d?`<div class="det">${x.d}</div>`:''}</div>`).join('');
+    document.getElementById('a-'+s).innerHTML=j?`<div class="box"><input id="t-${s}" placeholder="새 글 제목"><textarea id="d-${s}" rows="2" placeholder="상세 내용"></textarea><button onclick="add('${s}')">+ 글 추가</button></div>`:'';
   });
 }
-
-render();
+draw();if(bid)sync();
 </script>
 </body>
 </html>
